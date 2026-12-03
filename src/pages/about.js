@@ -119,7 +119,19 @@ const focusAreas = [
 ]
 
 const AboutPage = ({ data }) => {
-  const writingPosts = data.allDevToArticle.nodes
+  // Posts cross-posted from this site carry their dev.to URL as
+  // `original_url`. Show this site's post date for those, so the About page
+  // matches the home page and the post itself (dev.to's published_at can
+  // differ from the date set on the site).
+  const siteDates = new Map(
+    data.allMdx.nodes
+      .filter(node => node.frontmatter.original_url)
+      .map(node => [node.frontmatter.original_url, node.frontmatter.date])
+  )
+  const writingPosts = data.allDevToArticle.nodes.map(post => ({
+    ...post,
+    publishedAt: siteDates.get(post.url) ?? post.publishedAt
+  }))
   return (
     <Layout pageTitle="About Me">
       <>
@@ -303,6 +315,14 @@ export const query = graphql`
         url
         publishedAt(formatString: "MMMM D, YYYY")
         tags
+      }
+    }
+    allMdx {
+      nodes {
+        frontmatter {
+          original_url
+          date(formatString: "MMMM D, YYYY")
+        }
       }
     }
   }
