@@ -29,6 +29,16 @@ const experiences = [
       "Developed secure and scalable autonomous trajectory-based solution for tailored arrival management, establishing architectural patterns for real-time aviation systems",
       "Designed and implemented high-velocity data integration architecture enabling seamless collaboration with Boeing and FAA stakeholders"
     ],
+    // Public acknowledgments of this work. Not authorship, so these stay
+    // here rather than under Publications.
+    credits: [
+      {
+        text: "Acknowledged as a member of the NASA TAM and TestBed team providing software engineering support in",
+        title: "Flight Demonstration of the Tailored Arrival Manager",
+        source: "Coppenbarger, Aweiss, and Erzberger, NASA technical report, 2021",
+        url: "https://ntrs.nasa.gov/citations/20210017253"
+      }
+    ],
     technologies: ["Java", "JUnit", "ActiveMQ", "WebSockets", "Spring Boot", "Machine Learning"]
   },
   {
@@ -197,6 +207,17 @@ const AboutPage = ({ data }) => {
             <ul className={styles.description}>
               {experience.description.map((item, idx) => (
                 <li key={idx}>{item}</li>
+              ))}
+              {(experience.credits || []).map(credit => (
+                <li key={credit.url}>
+                  {credit.text}{' '}
+                  <a href={credit.url} target="_blank" rel="noopener noreferrer">
+                    &ldquo;{credit.title}&rdquo;
+                    <span aria-hidden="true"> ↗</span>
+                    <span className={styles.srOnly}> (opens in a new tab)</span>
+                  </a>{' '}
+                  ({credit.source}).
+                </li>
               ))}
             </ul>
           </div>
