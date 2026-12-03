@@ -10,34 +10,29 @@
 // A role can carry an optional `detail` line (talk title, session, time).
 const activities = [
   {
-    id: 'ariia-2026',
+    id: 'etic-2026',
     type: 'conference',
-    shortName: 'ARIIA 2026',
-    name:
-      '2nd International Conference on Augmented Reality, Intelligent Systems & Industrial Automation (ARIIA 2026)',
+    shortName: 'IEEE ETIC 2026',
+    name: 'IEEE Engineering, Technology and Innovation Conference (ETIC 2026)',
     date: {
-      start: '2026-12-18',
-      end: '2026-12-19',
-      label: 'Dec 18–19, 2026'
+      start: '2026-12-11',
+      end: '2026-12-12',
+      label: 'Dec 11–12, 2026'
     },
-    location: 'Dayananda Sagar University, Bengaluru, India',
+    location: 'Pacific States University, Los Angeles, California, USA',
     description:
-      'A conference on augmented reality, intelligent systems, robotics, and industrial automation, hosted by Dayananda Sagar University, Bengaluru.',
-    url: 'https://www.ariia.in/',
+      'An IEEE conference organised with the World Research Union, bringing together academics, researchers, industry professionals, and innovators to share research and explore international collaboration.',
+    url: 'https://eticonference.com/',
     linkLabel: 'Conference website',
     roles: [
       {
-        title: 'International Advisory Committee Member',
+        title: 'Technical Advisory Committee Member',
         photos: [],
         certificates: []
       },
       {
-        title: 'Session Chair (Virtual)',
-        photos: [],
-        certificates: []
-      },
-      {
-        title: 'Invited Talk (Virtual)',
+        title: 'Session Chair',
+        url: 'https://eticonference.com/program.php#face-to-face',
         photos: [],
         certificates: []
       }
@@ -92,7 +87,7 @@ const activities = [
       {
         title: 'Speaker',
         detail:
-          '"GenAI Agents for the Workflows That Actually Resist Automation" · AI Learning Lab: AI Agents (AI Ready Ohio credit) · Tue, Nov 10, 3:30–4:00 PM ET, Stage Three',
+          '"GenAI Agents for the Workflows That Actually Resist Automation" · Thu, Nov 12, 3:00–3:30 PM ET, University of Toledo',
         url: 'https://www.greatlakesaiweek.com/agenda',
         photos: [],
         certificates: []
