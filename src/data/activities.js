@@ -21,14 +21,22 @@ const activities = [
     },
     location: 'Pacific States University, Los Angeles, California, USA',
     description:
-      'An IEEE conference organised with the World Research Union, bringing together academics, researchers, industry professionals, and innovators to share research and explore international collaboration.',
+      'Conducted under IEEE Conference ID #72338. An IEEE conference organised with the World Research Union, bringing together academics, researchers, industry professionals, and innovators to share research and explore international collaboration.',
     url: 'https://eticonference.com/',
     linkLabel: 'Conference website',
     roles: [
       {
         title: 'Technical Advisory Committee Member',
         photos: [],
-        certificates: []
+        certificates: [
+          {
+            type: 'pdf',
+            src: '/activities/etic-2026/advisory-committee-certificate.pdf',
+            thumbnail: '/activities/etic-2026/advisory-committee-certificate.webp',
+            alt: 'IEEE ETIC 2026 Technical Advisory Committee certificate of appreciation',
+            fit: 'contain'
+          }
+        ]
       },
       {
         title: 'Session Chair',
