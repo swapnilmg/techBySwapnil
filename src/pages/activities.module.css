@@ -46,8 +46,8 @@
 
 /* With no logo, let the text use the full width instead of leaving the
    logo column empty. */
-.activityHeaderMain:not(:has(.activityLogoFrame)) {
-  display: block;
+.activityHeaderText:only-child {
+  grid-column: 1 / -1;
 }
 
 .activityLogoFrame {
