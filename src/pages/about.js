@@ -67,6 +67,13 @@ const experiences = [
 
 const publications = [
   {
+    title: "Teaching Machines to Count: AI Agents for Intelligent Enterprise Finance and Decision Intelligence",
+    venue: "Book, SHORAM Editorial Services, ISBN 978-81-181312-0-5",
+    date: "2026",
+    url: null,
+    description: "A practical guide to building AI agents that work reliably with financial and business data: document processing, numeric retrieval, compliance checks, fraud detection, and stress-testing, with an emphasis on systems people can audit and trust. Premiered at the IEEE ETIC 2026 Book Release Premiere in Los Angeles."
+  },
+  {
     title: "Agentic AI for Autonomous Decision Systems",
     venue: "CISCom 2026 (Second International Conference on Computational Intelligence and Soft Computing), Track 15, Paper ID 37",
     date: null,
@@ -180,7 +187,8 @@ const AboutPage = ({ data }) => {
             Tailored Arrival Manager, an autonomous, trajectory-based air traffic system developed with
             Boeing and the FAA. My Master's research in Computer Science at San Jose State University,
             on large-scale optimization for emergency wireless networks, led to papers at IEEE and ACM
-            CIKM, and I recently co-authored <em>Agentic AI for Autonomous Decision Systems</em> (CISCom 2026).
+            CIKM. More recently I wrote the book <em>Teaching Machines to Count</em>, on AI agents for
+            enterprise finance, and co-authored <em>Agentic AI for Autonomous Decision Systems</em> (CISCom 2026).
           </p>
           <p>
             I believe the only way to build fast is to build right, so I care as much about the
