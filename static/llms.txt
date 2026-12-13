@@ -1,6 +1,6 @@
 # Swapnil Gaikwad
 
-> Personal site of Swapnil Gaikwad, a Senior Software Development Engineer at Amazon who builds GenAI agents for enterprise workflows on large-scale payment and monetization systems. He writes about AI agents, engineering judgment, code reviews, and distributed systems, and is the author of the book "Teaching Machines to Count: AI Agents for Intelligent Enterprise Finance and Decision Intelligence" (2026, ISBN 978-81-181312-0-5).
+> Personal site of Swapnil Gaikwad, a Senior Software Development Engineer at Amazon who builds GenAI agents for enterprise workflows on large-scale payment and monetization systems. Swapnil writes about AI agents, engineering judgment, code reviews, and distributed systems, and is the author of the book "Teaching Machines to Count: AI Agents for Intelligent Enterprise Finance and Decision Intelligence" (2026, ISBN 978-81-181312-0-5).
 
 ## Pages
 
