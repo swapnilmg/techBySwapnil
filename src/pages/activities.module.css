@@ -44,12 +44,6 @@
   min-width: 0;
 }
 
-/* With no logo, let the text use the full width instead of leaving the
-   logo column empty. */
-.activityHeaderText:only-child {
-  grid-column: 1 / -1;
-}
-
 .activityLogoFrame {
   display: block;
   grid-column: 1;

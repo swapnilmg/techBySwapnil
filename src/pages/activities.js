@@ -71,7 +71,10 @@ const activityDomain = url => {
   }
 }
 
-const ActivityLogo = ({ logo, url }) => {
+// The header is a two-column grid only when a logo actually shows; with no
+// logo (or once every logo source fails to load), the text takes the full
+// width instead of sitting next to an empty column.
+const ActivityHeaderMain = ({ logo, url, children }) => {
   const [tier, setTier] = React.useState(0)
   const domain = activityDomain(url)
   // `logo: null` means no logo at all; a missing logo falls back to the favicon.
@@ -81,20 +84,23 @@ const ActivityLogo = ({ logo, url }) => {
   const src = sources[tier]
 
   if (!src) {
-    return null
+    return <div>{children}</div>
   }
 
   return (
-    <span className={styles.activityLogoFrame}>
-      <img
-        className={styles.activityLogo}
-        src={src}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        onError={() => setTier(current => current + 1)}
-      />
-    </span>
+    <div className={styles.activityHeaderMain}>
+      <span className={styles.activityLogoFrame}>
+        <img
+          className={styles.activityLogo}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          onError={() => setTier(current => current + 1)}
+        />
+      </span>
+      {children}
+    </div>
   )
 }
 
@@ -320,8 +326,7 @@ const ActivitiesPage = () => {
             <article key={activity.id} className={styles.activityCard}>
               <header className={styles.activityHeader}>
                 <span className={styles.typeLabel}>{typeLabel}</span>
-                <div className={styles.activityHeaderMain}>
-                  <ActivityLogo logo={activity.logo} url={activity.url} />
+                <ActivityHeaderMain logo={activity.logo} url={activity.url}>
                   <div className={styles.activityHeaderText}>
                     <div className={styles.activityTitleLine}>
                       <h2 className={styles.activityName}>
@@ -366,7 +371,7 @@ const ActivitiesPage = () => {
                       </div>
                     )}
                   </div>
-                </div>
+                </ActivityHeaderMain>
               </header>
 
               {roles.length > 0 && (
