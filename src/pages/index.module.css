@@ -1,8 +1,8 @@
 .intro {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1.7;
   color: var(--text);
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .intro a {
@@ -18,9 +18,73 @@
 .sectionHeading {
   font-size: 1.4rem;
   color: var(--text);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--border);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Highlights: a short definition list, label on the left, on wide screens */
+.highlights {
+  margin-bottom: 3rem;
+}
+
+.highlightList {
+  margin: 0;
+}
+
+.highlightItem {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  line-height: 1.6;
+}
+
+.highlightItem dt {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding-top: 0.1rem;
+}
+
+.highlightItem dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.highlightItem a,
+.profiles a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.highlightItem a:hover,
+.profiles a:hover {
+  text-decoration: underline;
+}
+
+.profiles {
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (max-width: 600px) {
+  .highlightItem {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
 }
 
 .postList {
@@ -39,7 +103,9 @@
 
 .postTitle {
   margin: 0 0 0.25rem;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .postTitle a {

@@ -2,7 +2,8 @@ import * as React from 'react'
 import { graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
-import { JsonLd, personSchema } from '../components/structured-data'
+import { JsonLd, personSchema, publicationsSchema } from '../components/structured-data'
+import profiles from '../data/profiles'
 import * as styles from './about.module.css'
 
 // Data structures
@@ -70,6 +71,8 @@ const publications = [
     title: "Teaching Machines to Count: AI Agents for Intelligent Enterprise Finance and Decision Intelligence",
     venue: "Book, SHORAM Editorial Services, ISBN 978-81-181312-0-5",
     date: "2026",
+    year: "2026",
+    isbn: "978-81-181312-0-5",
     url: null,
     description: "A practical guide to building AI agents that work reliably with financial and business data: document processing, numeric retrieval, compliance checks, fraud detection, and stress-testing, with an emphasis on systems people can audit and trust. Premiered at the IEEE ETIC 2026 Book Release Premiere in Los Angeles."
   },
@@ -79,12 +82,13 @@ const publications = [
     date: null,
     status: "In Press",
     url: null,
-    description: "Co-authored with Rajkumar Kuppuswami (primary), Swapnil Gaikwad, and others. Camera-ready version in progress."
+    description: "Accepted at CISCom 2026. Co-authored with Rajkumar Kuppuswami (lead author) and colleagues."
   },
   {
     title: "Data Structure for Efficient Line of Sight Queries",
     venue: "CIKM 2018",
     date: "October 2018",
+    year: "2018",
     url: "/papers/2018-cikm-large-scale-optimization-wireless-emergency-networks.pdf",
     description: "Develops and compares methods for fast line-of-sight queries over large-scale 3D city data to support wireless network planning."
   },
@@ -92,6 +96,7 @@ const publications = [
     title: "Optimal Constrained Wireless Emergency Network Antenna Placement",
     venue: "IEEE",
     date: "May 2017",
+    year: "2017",
     url: "/papers/2017-optimal-constrained-wireless-emergency-network-antenna-placement.pdf",
     description: "Communication is paramount during emergencies. This research proposes a framework for identifying optimal placement of wireless network antennas within a city, given multiple criteria constraints."
   }
@@ -117,21 +122,6 @@ const skills = [
   {
     category: "Web Technologies",
     skills: ["React.js", "Express.js", "Node.js", "Gatsby", "Google Maps API"]
-  }
-]
-
-const focusAreas = [
-  {
-    title: "Enterprise AI agents",
-    description: "GenAI agents for judgment-heavy business workflows, with human checkpoints designed in rather than bolted on."
-  },
-  {
-    title: "Payments & monetization platforms",
-    description: "Large-scale distributed systems for payments and fees, built to launch fast and stay reliable."
-  },
-  {
-    title: "Research & community",
-    description: "Published work on optimization and agentic AI, plus conference talks, committees, and hackathon judging."
   }
 ]
 
@@ -161,16 +151,6 @@ const AboutPage = ({ data }) => {
           workflows, running on the kind of large-scale payment and monetization systems I've
           spent years designing and leading.
         </p>
-
-        <h3 id="focus-heading" className={styles.focusHeading}>What I work on</h3>
-        <ul className={styles.focusGrid} aria-labelledby="focus-heading">
-          {focusAreas.map(area => (
-            <li key={area.title} className={styles.focusCard}>
-              <h4 className={styles.focusTitle}>{area.title}</h4>
-              <p className={styles.focusDescription}>{area.description}</p>
-            </li>
-          ))}
-        </ul>
 
         <div className={styles.bio}>
           <p>
@@ -233,7 +213,7 @@ const AboutPage = ({ data }) => {
       </section>
 
       {/* Publications Section */}
-      <section className={styles.section} aria-labelledby="publications-heading">
+      <section id="publications" className={styles.section} aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications</h2>
         {publications.map((publication, index) => (
           <div key={index} className={styles.publicationItem}>
@@ -315,20 +295,25 @@ const AboutPage = ({ data }) => {
       {/* Contact Section */}
       <section id="connect" className={styles.section} aria-labelledby="connect-heading">
         <h2 id="connect-heading">Connect</h2>
-        <div className={styles.contactLinks}>
-          <a 
-            href="https://www.linkedin.com/in/gaikwadswapnil/" 
-            className={styles.contactLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile (opens in new tab)"
-          >
-            <svg className={styles.linkIcon} width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-            LinkedIn
-          </a>
-        </div>
+        <ul className={styles.contactLinks}>
+          {profiles.map(profile => (
+            <li key={profile.url}>
+              <a
+                href={profile.url}
+                className={styles.contactLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {profile.label}
+                <span aria-hidden="true"> ↗</span>
+                <span className={styles.srOnly}> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/rss.xml" className={styles.contactLink}>RSS feed</a>
+          </li>
+        </ul>
       </section>
       </>
     </Layout>
@@ -364,6 +349,7 @@ export const Head = () => (
     canonical="/about/"
   >
     <JsonLd data={personSchema()} />
+    <JsonLd data={publicationsSchema(publications)} />
   </Seo>
 )
 

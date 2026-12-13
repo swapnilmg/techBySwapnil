@@ -2,6 +2,7 @@ import * as React from 'react'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
 import activities from '../data/activities'
+import { summarizeActivities } from '../data/activity-summary'
 import * as styles from './activities.module.css'
 
 const fullDatePattern = /^(\d{4})-(\d{2})-(\d{2})$/
@@ -73,7 +74,10 @@ const activityDomain = url => {
 const ActivityLogo = ({ logo, url }) => {
   const [tier, setTier] = React.useState(0)
   const domain = activityDomain(url)
-  const sources = [logo, domain ? `https://www.google.com/s2/favicons?sz=64&domain=${domain}` : null].filter(Boolean)
+  // `logo: null` means no logo at all; a missing logo falls back to the favicon.
+  const sources = logo === null
+    ? []
+    : [logo, domain ? `https://www.google.com/s2/favicons?sz=64&domain=${domain}` : null].filter(Boolean)
   const src = sources[tier]
 
   if (!src) {
@@ -286,8 +290,8 @@ const ActivitiesPage = () => {
   return (
     <Layout pageTitle="Activities">
       <p className={styles.intro}>
-        Professional conference service, advising, invited speaking, peer
-        review, and hackathon judging.
+        Conference service, invited speaking, peer review, and hackathon
+        judging. So far: {summarizeActivities(activities).join(', ')}.
       </p>
 
       <div className={styles.activityList}>
