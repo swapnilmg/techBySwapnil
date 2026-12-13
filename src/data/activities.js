@@ -43,6 +43,41 @@ const activities = [
         url: 'https://eticonference.com/program.php#face-to-face',
         photos: [],
         certificates: []
+      },
+      {
+        title: 'Author, Book Release Premiere',
+        detail: 'Teaching Machines to Count · Dec 11',
+        photos: [],
+        certificates: []
+      }
+    ]
+  },
+  {
+    id: 'paul-2026',
+    type: 'conference',
+    shortName: 'PAUL 2026',
+    name: '9th International Conference on Pattern Analysis, Understanding and Learning (PAUL 2026)',
+    date: {
+      start: '2026-12-03',
+      end: '2026-12-05',
+      label: 'Dec 3–5, 2026'
+    },
+    location: 'Poornima University, Jaipur, Rajasthan, India',
+    description:
+      'An international conference on pattern analysis, machine learning and their applications, organised by the Research & Development Cell of Poornima University.',
+    roles: [
+      {
+        title: 'Reviewer',
+        photos: [],
+        certificates: [
+          {
+            type: 'pdf',
+            src: '/activities/paul-2026/reviewer-certificate.pdf',
+            thumbnail: '/activities/paul-2026/reviewer-certificate.webp',
+            alt: 'PAUL 2026 reviewer certificate of appreciation',
+            fit: 'contain'
+          }
+        ]
       }
     ]
   },
