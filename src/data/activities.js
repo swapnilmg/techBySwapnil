@@ -5,7 +5,8 @@
 // { type: "image" | "pdf", src, alt, thumbnail?, fit? }. An optional top-level
 // `logo` shows next to the title - prefer a self-hosted path under
 // static/activities/<activity-id>/ over an external URL, which can rot or
-// (for signed CDN links) expire outright. Set `date.pending: true` when dates
+// (for signed CDN links) expire outright. Without a logo the site's favicon is
+// shown; set `logo: null` to show nothing. Set `date.pending: true` when dates
 // aren't announced yet so the entry still shows as upcoming on the home page.
 // A role can carry an optional `detail` line (talk title, session, time).
 const activities = [
@@ -21,9 +22,11 @@ const activities = [
     },
     location: 'Pacific States University, Los Angeles, California, USA',
     description:
-      'Conducted under IEEE Conference ID #72338. An IEEE conference organised with the World Research Union, bringing together academics, researchers, industry professionals, and innovators to share research and explore international collaboration.',
+      'An IEEE conference organised with the World Research Union, bringing together academics, researchers, industry professionals, and innovators to share research and explore international collaboration.',
     url: 'https://eticonference.com/',
     linkLabel: 'Conference website',
+    // The site has no usable icon, so show none rather than a generic globe.
+    logo: null,
     roles: [
       {
         title: 'Technical Advisory Committee Member',
@@ -216,7 +219,7 @@ const activities = [
     },
     location: 'Technische Universität Berlin, Germany',
     description:
-      'Conducted under IEEE Conference ID #71006 and sponsored by the World Research Union (WRU) and the London College of Applied Research and Education (LCARE). It brings together researchers, industry leaders, and practitioners across innovation, technology, and engineering.',
+      'An IEEE conference sponsored by the World Research Union (WRU) and the London College of Applied Research and Education (LCARE), bringing together researchers, industry leaders, and practitioners across innovation, technology, and engineering.',
     url: 'https://gicite.com/',
     linkLabel: 'Conference website',
     logo: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/rIkK0kfFHVgUh9kC/gicite-logo-WyfHMbE1gjLDduJh.jpg',
@@ -282,7 +285,7 @@ const activities = [
     },
     location: 'MAHSA University, Kuala Lumpur, Malaysia',
     description:
-      'The conference was supported by the World Research Union and conducted under IEEE Conference ID #69095. It focuses on interdisciplinary collaboration and advances across electronics and electrical engineering.',
+      'An IEEE conference supported by the World Research Union, focused on interdisciplinary collaboration and advances across electronics and electrical engineering.',
     url: 'https://icieee.com/2026',
     linkLabel: 'Conference website',
     logo: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=388,fit=crop/Y4LvJoNnaMueRzXo/icieee-YleQyLbDR4FlkLpv.jpg',

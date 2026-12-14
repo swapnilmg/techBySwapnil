@@ -1,4 +1,5 @@
 import * as React from 'react'
+import profiles from '../data/profiles'
 
 /**
  * schema.org structured data (JSON-LD) for search engines.
@@ -18,12 +19,7 @@ export const PERSON = {
   worksFor: { '@type': 'Organization', name: 'Amazon' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'San Jose State University' },
   knowsAbout: ['Enterprise AI', 'GenAI agents', 'Agentic AI', 'Distributed systems', 'Payments platforms'],
-  sameAs: [
-    'https://www.linkedin.com/in/gaikwadswapnil/',
-    'https://github.com/swapnilmg',
-    'https://dev.to/swapnilmg',
-    'https://orcid.org/0009-0008-2914-782X',
-  ],
+  sameAs: profiles.map(profile => profile.url),
 }
 
 export const JsonLd = ({ data }) => (
@@ -40,6 +36,26 @@ export const JsonLd = ({ data }) => (
 export const personSchema = () => ({
   '@context': 'https://schema.org',
   ...PERSON,
+})
+
+/**
+ * The author's book and papers, as listed in the About page's Publications
+ * section, so search engines and AI agents can read them without parsing
+ * the page.
+ */
+export const publicationsSchema = publications => ({
+  '@context': 'https://schema.org',
+  '@graph': publications.map(publication => ({
+    '@type': publication.isbn ? 'Book' : 'ScholarlyArticle',
+    name: publication.title,
+    ...(publication.isbn ? { isbn: publication.isbn } : {}),
+    ...(publication.year ? { datePublished: publication.year } : {}),
+    ...(publication.url
+      ? { url: publication.url.startsWith('http') ? publication.url : `${SITE_URL}${publication.url}` }
+      : {}),
+    description: publication.description,
+    author: { '@id': PERSON['@id'] },
+  })),
 })
 
 export const blogPostingSchema = ({ title, description, url, datePublished, image }) => ({

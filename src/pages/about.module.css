@@ -45,52 +45,6 @@
   margin: 0 0 1.75rem;
 }
 
-.focusHeading {
-  margin: 0 0 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Focus areas: three short cards that summarise the bio at a glance */
-.focusGrid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  /* Three across when there is room, stacking on narrow screens */
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 1rem;
-  margin-bottom: 2.25rem;
-}
-
-.focusCard {
-  margin: 0;
-  padding: 1.25rem 1.25rem 1.35rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-}
-
-.focusTitle {
-  margin: 0 0 0.5rem;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text);
-}
-
-.focusDescription {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
 /* Experience section - timeline style */
 .experienceItem {
   position: relative;
@@ -138,12 +92,9 @@
 
 .period {
   flex-shrink: 0;
-  color: var(--accent);
-  background: var(--accent-soft);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -173,16 +124,14 @@
 
 /* Publications section */
 .publicationItem {
-  margin-bottom: 1.25rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+  padding: 0 0 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .publicationItem:last-child {
   margin-bottom: 0;
+  border-bottom: none;
 }
 
 .publicationTitle {
@@ -204,9 +153,7 @@
 .publicationMeta {
   color: var(--text-muted);
   font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-weight: 500;
   margin: 0.4rem 0 0.6rem;
 }
 
@@ -272,11 +219,8 @@
 }
 
 .writingTag {
-  font-size: 0.8rem;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 /* Skills section */
@@ -302,18 +246,23 @@
 }
 
 .skillList li {
-  padding: 0.35rem 0.85rem;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.skillList li:not(:last-child)::after {
+  content: '·';
+  margin-left: 0.5rem;
+  color: var(--text-muted);
 }
 
 /* Contact section */
 .contactLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem 1.5rem;
   flex-wrap: wrap;
 }
 
@@ -321,29 +270,15 @@
   color: var(--accent);
   text-decoration: none;
   font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
-  border: 2px solid var(--accent);
-  border-radius: 999px;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .contactLink:hover {
-  background: var(--accent);
-  color: var(--bg);
+  text-decoration: underline;
 }
 
 .contactLink:focus {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-.linkIcon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
 }
 
 /* Responsive design */
@@ -396,7 +331,7 @@
   }
 
   .publicationItem {
-    padding: 1rem 1.1rem;
+    padding: 0 0 1.25rem;
   }
 
   .publicationTitle {

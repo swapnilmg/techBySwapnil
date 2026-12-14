@@ -1,0 +1,24 @@
+# Swapnil Gaikwad
+
+> Personal site of Swapnil Gaikwad, a Senior Software Development Engineer at Amazon who builds GenAI agents for enterprise workflows on large-scale payment and monetization systems. Swapnil writes about AI agents, engineering judgment, code reviews, and distributed systems, and is the author of the book "Teaching Machines to Count: AI Agents for Intelligent Enterprise Finance and Decision Intelligence" (2026, ISBN 978-81-181312-0-5).
+
+## Pages
+
+- [About](https://swapnilgaikwad.me/about/): background, experience (Amazon, NASA Ames Research Center, Comptel, Amdocs), publications, and skills
+- [Activities](https://swapnilgaikwad.me/activities/): conference talks, advisory committee and session chair roles, peer review, and hackathon judging, with certificates
+- [Blog](https://swapnilgaikwad.me/blog/): articles on enterprise AI agents and engineering practice
+- [RSS feed](https://swapnilgaikwad.me/rss.xml): all blog posts
+
+## Publications
+
+- Teaching Machines to Count: AI Agents for Intelligent Enterprise Finance and Decision Intelligence (book, 2026)
+- Agentic AI for Autonomous Decision Systems (CISCom 2026, in press)
+- Data Structure for Efficient Line of Sight Queries (ACM CIKM 2018): https://swapnilgaikwad.me/papers/2018-cikm-large-scale-optimization-wireless-emergency-networks.pdf
+- Optimal Constrained Wireless Emergency Network Antenna Placement (IEEE, 2017): https://swapnilgaikwad.me/papers/2017-optimal-constrained-wireless-emergency-network-antenna-placement.pdf
+
+## Profiles
+
+- LinkedIn: https://www.linkedin.com/in/gaikwadswapnil/
+- GitHub: https://github.com/swapnilmg
+- ORCID: https://orcid.org/0009-0008-2914-782X
+- dev.to: https://dev.to/swapnilmg
