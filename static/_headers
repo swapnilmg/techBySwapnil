@@ -19,3 +19,14 @@
 # e.g. the dev.to editor, so cross-posts can attach them directly.
 /blog-figures/*
   Access-Control-Allow-Origin: *
+
+# Publication PDFs: copies of these papers also exist on other sites, and
+# Google picked one of those copies as the main version of the 2018 CIKM
+# paper ("Duplicate without user-selected canonical" in Search Console).
+# A self-referencing canonical tells Google this site's copy is the one to
+# index. PDFs can't carry <link rel="canonical">, so it goes in a header.
+/papers/2018-cikm-large-scale-optimization-wireless-emergency-networks.pdf
+  Link: <https://swapnilgaikwad.me/papers/2018-cikm-large-scale-optimization-wireless-emergency-networks.pdf>; rel="canonical"
+
+/papers/2017-optimal-constrained-wireless-emergency-network-antenna-placement.pdf
+  Link: <https://swapnilgaikwad.me/papers/2017-optimal-constrained-wireless-emergency-network-antenna-placement.pdf>; rel="canonical"
